@@ -101,3 +101,10 @@ typedef struct { char text[17]; float wait; } LineData;
 
 32桁サインボードの構想や、その前の作業について、次はどちらを進めましょうか？
 基板設計（KiCad / EasyEDAでの回路構成やモジュール分割の相談）元の作業である airband_live_server.html のスマホへの転送
+
+## build/について
+build/ の中には「過去にコンパイルして作られた一時ファイル」しか入っておらず、デスクトップに置いてあった頃の古いパス情報（キャッシュ）が書き込まれているため、むしろ新しい場所（C:\dev）へ移動するタイミングで捨ててしまう方がスッキリします。
+
+ ## 念のためのワンポイント
+
+• 今すぐ build/ を消しても大丈夫な理由: ソースコード（hello_7segment.c）や設計図（CMakeLists.txt、pico_sdk_import.cmake、.vscode）がすべて残っているため、将来開発を再開するときにVS Codeで「Build」ボタンを押せば、新しいパスでクリーンな build/ が自動生成されます。
